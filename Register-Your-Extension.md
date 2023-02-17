@@ -57,3 +57,29 @@ Out of the box, at the time of writing, this Extensible Enum only has Gumroad as
 **forceUpdate**
 If this is `true`, any existing URLs, emails, etc will all be overwritten.  This is to support updating existing records when new versions are deployed.
  
+## Submodule Registration
+There is also a variant available if you are using **Submodules**:
+
+```AL
+procedure RegisterExtension(
+        AppInfo: ModuleInfo;
+        SubModuleId: Guid;
+        SubModuleName: Text[100];
+        newProductCode: Text[100];
+        newProductUrl: Text[250];
+        newSupportUrl: Text[250];
+        newBillingEmail: Text[250];
+        newVersionURL: Text[250];
+        newUpdateNewsURL: Text[250];
+        daysAllowedBeforeActivationProd: Integer;
+        daysAllowedBeforeActivationSandbox: Integer;
+        minimumLicensingAppVersion: Version;
+        licensePlatform: Enum "SPBLIC License Platform";
+        forceUpdate: Boolean)
+```
+
+**SubModuleId**
+Supply a unique ID for your Submodule.
+
+**SubModuleName**
+Supply a name for your Submodule.
